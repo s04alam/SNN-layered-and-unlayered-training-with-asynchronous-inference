@@ -145,6 +145,25 @@ class BPTTTrainingEngine(BaseTrainingEngine):
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
+            
+            # layered and unlayered training uses a different network, weights are stored differently
+            # first runs only accessed the weights from the unlayered network 
+            # chip limit: 63 / (weight_scale 179.39 * 10) = 0.0351 (Roel units); cap 0.0345
+            ASYNC_WEIGHTS = ("async_simulator.spike_selector.architecture.weights",
+                             "async_simulator.spike_selector.architecture.input_weights")
+            n_capped = 0
+            with torch.no_grad():
+                for module in net.modules():
+                    if isinstance(module, torch.nn.Linear):                 # layered network
+                        module.weight.clamp_(-0.0345, 0.0345)
+                        n_capped += 1
+                for name, param in net.named_parameters():
+                    if name in ASYNC_WEIGHTS:                               # unlayered network
+                        param.clamp_(-0.0345, 0.0345)
+                        n_capped += 1
+            if n_capped == 0:
+                raise RuntimeError("Weight cap matched nothing: " + str([n for n, _ in net.named_parameters()]))                          # cap only these two
+            # --- my added part end
 
             # Detach memory from graph
             net.detach_state()
