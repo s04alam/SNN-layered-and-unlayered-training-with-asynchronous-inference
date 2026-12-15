@@ -18,4 +18,6 @@ The trained models are stored as .pt (models/shd) weights are stored as .npz (z_
 I am still using the eBrains interface to access BSS2. However, I am limited to the Lab, thus jupyter files. There is a Github with the hxtorch library (link in the jupyter files).
 In the jupyter files I import the model weights, I retain the structure of the software architecture (3x64-20) which works for inference, even on the full test set (of torch.no_grad.()).
 
-With the weight scaling factor of approx 10, the neuron from software (snntorch) now matches the behaviour of the hxtorch neuron (mock=True), but the alignment between hxtorch mock=True and mock=False (hardware) is still in progress...
+With the weight scaling factor of approx 10, the neuron from software (snntorch) now matches the behaviour of the hxtorch neuron (mock=True), the alignment between hxtorch mock=True and mock=False (hardware) is implemented based on the limitations imposed by the hardware (cf weight-threshold ratio Roels model and BSS2 neuron model) with weight scaling factor of approx. 23.
+
+Now follows the final routing of the model on the job scheduling platform of eBrains. Access to my workspace has been removed, the drive contents are not recognized by the job scheduler interface, currently testing access from Git. Whether hxtorch model routes successfully remains to be seen.
