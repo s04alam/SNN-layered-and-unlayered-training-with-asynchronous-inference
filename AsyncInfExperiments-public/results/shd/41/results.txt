@@ -1,0 +1,4 @@
+index,timestep_size,batch_size,sync_barrier,inference_nn_extensions,accuracy,loss,elapsed_time
+0,10000,512,none,async_torch/1/random+log_spike_dynamics+stop_on_output/8,0.6872791519434629,2.7167610321786295,367.04852318763733
+1,10000,512,none,async_torch/8/random+log_spike_dynamics+stop_on_output/1,0.7049469964664311,2.71475753935824,61.85693645477295
+2,10000,512,none,async_torch/128/random+log_spike_dynamics,0.6934628975265018,2.7191918848260133,39.99781894683838
